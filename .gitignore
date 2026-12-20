@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# contract-rag
+.env
+data/
+space_build/
+.DS_Store

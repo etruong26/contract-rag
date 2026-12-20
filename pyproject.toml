@@ -1,0 +1,34 @@
+[project]
+name = "contract-rag"
+version = "0.1.0"
+description = "RAG and a LangGraph agent over the CUAD contracts, built from scratch to learn and measure every step."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2",      # Postgres driver
+    "pgvector>=0.3",             # teaches psycopg about the vector type
+    "sentence-transformers>=3.0",# local embedding model + cross-encoder reranker
+    "bm25s>=0.2",                # reference BM25 implementation to check ours against
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "anthropic>=0.40",           # Claude API
+    "langgraph>=0.2",            # the agent graph
+    "gradio>=5.0",               # demo UI (Hugging Face Space)
+    "arize-phoenix-otel>=0.6",   # sends traces to Phoenix
+    "openinference-instrumentation-anthropic>=0.1",  # auto-traces every Claude call
+    "openinference-instrumentation-langchain>=0.1",  # auto-traces LangGraph runs
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rag", "agent"]   # makes `import rag` work from any script
+
+[dependency-groups]
+dev = ["pytest>=8.0", "huggingface_hub>=0.25"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
