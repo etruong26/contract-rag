@@ -1,0 +1,22 @@
+# Two containers: Postgres with pgvector (our database) and Phoenix (tracing UI).
+# Start them with:  docker compose up -d     Stop them with:  docker compose down
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rag
+    ports:
+      - "127.0.0.1:5432:5432"                    # reachable from this Mac only, not your network
+    volumes:
+      - pgdata:/var/lib/postgresql/data          # keeps your data when the container restarts
+      - ./sql:/docker-entrypoint-initdb.d:ro    # runs our .sql files the first time the database is created
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"   # no login locally; safe because the port below is this-Mac-only
+    ports:
+      - "127.0.0.1:6006:6006"   # Phoenix UI, and where traces are sent (http://localhost:6006/v1/traces)
+volumes:
+  pgdata:
